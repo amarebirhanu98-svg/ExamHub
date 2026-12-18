@@ -1,0 +1,25 @@
+{% extends "layout_public.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Certificate check - {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="inner" style="max-width: 560px;">
+    <div class="card center">
+      {% if valid %}
+        <div class="empty" style="padding-bottom:0"><div class="ico" style="background:var(--success-50);color:var(--success)">{{ icon('check-circle') }}</div>
+          <h1>Certificate is genuine</h1></div>
+        <dl class="kv" style="text-align:left">
+          <dt>Awarded to</dt><dd><b>{{ attempt.full_name }}</b></dd>
+          <dt>Exam</dt><dd>{{ attempt.title }}</dd>
+          <dt>Score</dt><dd>{{ attempt.score }} / {{ attempt.max_score }} ({{ pct|pct }}%)</dd>
+          <dt>Date</dt><dd>{{ attempt.submitted_at|date }}</dd>
+        </dl>
+      {% else %}
+        <div class="empty" style="padding-bottom:0"><div class="ico" style="background:var(--danger-50);color:var(--danger)">{{ icon('x-circle') }}</div>
+          <h1>Could not verify</h1><p>This certificate number does not match any passed exam on {{ site.site_name }}.</p></div>
+      {% endif %}
+      <a class="btn mt-2" href="{{ url_for('public.index') }}">Back to home</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

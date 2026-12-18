@@ -1,0 +1,210 @@
+{% extends "layout_public.html" %}
+{% from "macros.html" import icon %}
+{% block title %}{{ site.site_name }} - Online examinations for students and teachers{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="inner">
+    <div>
+      <span class="eyebrow">{{ icon('shield') }} Secure online examinations &middot; free to start</span>
+      <h1>Take exams with <em>confidence</em>. Run them with <em>ease</em>.</h1>
+      <p class="lead">{{ site.site_name }} lets teachers build timed exams, students take them on any device, and administrators keep everything organised, with automatic grading and clear results.</p>
+      <div class="row mt-2">
+        {% if site.allow_registration == '1' %}<a class="btn primary lg" href="{{ url_for('auth.register') }}">Get started {{ icon('arrow-right') }}</a>{% endif %}
+        <a class="btn lg" href="{{ url_for('auth.login') }}">Log in</a>
+      </div>
+      <a class="tg-pill" href="https://t.me/wku_freshman_guide" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.3 3.1c.9-.3 1.6.2 1.6 1.2z"/></svg><span>Join our Telegram channel: <b>WKU Freshman Guide</b></span></a>
+      <ul class="hero-points">
+        <li>{{ icon('check-circle') }} Timer kept by the server</li>
+        <li>{{ icon('check-circle') }} Answers save automatically</li>
+        <li>{{ icon('check-circle') }} Works on any phone</li>
+      </ul>
+    </div>
+    <div class="hero-stage reveal" aria-hidden="true">
+      <div class="hero-card">
+        <div class="hc-top">
+          <div><span class="hc-course">PSYC 101</span><b class="hc-title">Introduction to Psychology</b><span class="hc-sub">Mid-exam &middot; Chapter 5: Learning</span></div>
+          <span class="badge warn">{{ icon('clock') }} 24:10</span>
+        </div>
+        <div class="progress mt-1"><span style="--w: 40%"></span></div>
+        <div class="hc-nav">
+          <i class="done">1</i><i class="done">2</i><i class="done">3</i><i class="cur">4</i><i>5</i><i class="flag">6</i><i>7</i><i>8</i><i>9</i><i>10</i>
+        </div>
+        <p class="hc-qno">Question 4 of 10 <span class="muted">&middot; 2 marks</span><span class="badge ok hc-saved">{{ icon('check-circle') }} Saved</span></p>
+        <div class="hc-case">A dog hears a bell every time it is fed. After many repetitions, the dog drools at the sound of the bell alone. In Pavlov's experiment, the bell is the:</div>
+        <div class="q"><span class="opt">A</span>Unconditioned stimulus</div>
+        <div class="q sel"><span class="opt">B</span>Conditioned stimulus<span class="tick">{{ icon('check') }}</span></div>
+        <div class="q"><span class="opt">C</span>Unconditioned response</div>
+        <div class="q"><span class="opt">D</span>Conditioned response</div>
+        <div class="row between mt-1"><span class="hc-btn">&larr; Previous</span><span class="hc-flag">&#9873; Mark for review</span><span class="hc-btn pri">Next &rarr;</span></div>
+      </div>
+      <div class="hero-chip c1">{{ icon('check-circle') }}<span><b>Answer saved</b><small>Autosave is on</small></span></div>
+      <div class="hero-chip c2"><span class="score">86%</span><span><b>Passed</b><small>Results released</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip" aria-label="Highlights">
+  <div class="inner">
+    <div class="strip-item reveal"><b>{{ icon('shuffle') }} Random questions</b><span>Every student gets a different set</span></div>
+    <div class="strip-item reveal"><b>{{ icon('file-text') }} Reading passages</b><span>For English comprehension exams</span></div>
+    <div class="strip-item reveal"><b>{{ icon('book') }} Learning library</b><span>View-only PDF materials</span></div>
+    <div class="strip-item reveal"><b>{{ icon('award') }} PDF certificates</b><span>Download results and certificates</span></div>
+  </div>
+</section>
+
+<section class="section tg-band">
+  <div class="inner">
+    <div class="tg-card reveal">
+      <div class="tg-ico"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.3 3.1c.9-.3 1.6.2 1.6 1.2z"/></svg></div>
+      <div class="tg-text"><h3>Join the WKU Freshman Guide on Telegram</h3><p>Get study guides, tips and updates for freshman students directly on Telegram.</p></div>
+      <a class="btn primary lg" href="https://t.me/wku_freshman_guide" target="_blank" rel="noopener noreferrer">Open channel</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="inner">
+    <span class="kicker reveal">Features</span>
+    <h2 class="title reveal">Everything you need to examine with confidence</h2>
+    <p class="sub reveal">Built for universities, colleges and schools, from a short class quiz to a full semester exam.</p>
+    <div class="bento">
+      <div class="feature big reveal t-blue"><div class="ico">{{ icon('file-text') }}</div><h3>Reading passages for English exams</h3><p>Paste a long text once and link as many questions to it as you like. Students read the passage on one side and answer on the other, with the passage always in view.</p>
+        <div class="mini-passage"><b>Passage 1</b><span>Many people learn best when new ideas are linked to things they already know. Teachers can use stories and examples&hellip;</span></div></div>
+      <div class="feature wide reveal t-teal"><div class="ico">{{ icon('book') }}</div><h3>Learning Materials Hub</h3><p>Teachers upload PDF notes and books by course. Students read them inside the site, view-only, with their name on every page.</p></div>
+      <div class="feature reveal t-amber"><div class="ico">{{ icon('shuffle') }}</div><h3>Different questions for each student</h3><p>Pick 20 random questions from a pool of 50. Questions and answers are shuffled too.</p></div>
+      <div class="feature reveal t-blue"><div class="ico">{{ icon('clock') }}</div><h3>Timed, protected exams</h3><p>A server-side countdown, optional exam passwords, open and close times and attempt limits.</p></div>
+      <div class="feature reveal t-green"><div class="ico">{{ icon('refresh') }}</div><h3>Automatic saving</h3><p>Answers are saved as students work and come back after a refresh or a short network break.</p></div>
+      <div class="feature reveal t-teal"><div class="ico">{{ icon('check-circle') }}</div><h3>Instant grading</h3><p>Objective questions are marked at once. Teachers grade essays and leave feedback.</p></div>
+      <div class="feature reveal t-purple"><div class="ico">{{ icon('award') }}</div><h3>Results and certificates</h3><p>Hold results until you release them. Students download result slips and certificates as PDF.</p></div>
+      <div class="feature reveal t-amber"><div class="ico">{{ icon('database') }}</div><h3>Question bank</h3><p>Save questions by category and reuse them in future exams.</p></div>
+      <div class="feature reveal t-blue"><div class="ico">{{ icon('bar-chart') }}</div><h3>Analytics and reports</h3><p>Score distributions, hardest questions, student progress and CSV exports.</p></div>
+      <div class="feature reveal t-green"><div class="ico">{{ icon('lock') }}</div><h3>Built with security in mind</h3><p>Hashed passwords, role-based access, account approval and an activity log.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="types">
+  <div class="inner">
+    <span class="kicker reveal">Question types</span>
+    <h2 class="title reveal">Four ways to ask, all with real exam layouts</h2>
+    <p class="sub reveal">Examples from an Introduction to Psychology exam.</p>
+    <div class="grid c2 types">
+      <div class="qtype reveal"><span class="tag t-blue">Multiple choice</span><p>Which part of the brain is mostly responsible for forming new long-term memories?</p><div class="q">A &nbsp;Amygdala</div><div class="q sel">B &nbsp;Hippocampus</div><div class="q">C &nbsp;Cerebellum</div></div>
+      <div class="qtype reveal"><span class="tag t-green">True / False</span><p>Operant conditioning teaches behaviour through rewards and punishments.</p><div class="q sel">True</div><div class="q">False</div></div>
+      <div class="qtype reveal"><span class="tag t-amber">Fill in the blank</span><p>Maslow placed physiological needs at the bottom of his hierarchy of ______.</p><div class="q blank">needs</div></div>
+      <div class="qtype reveal"><span class="tag t-purple">Essay</span><p>Explain how classical conditioning differs from operant conditioning. Give one example of each.</p><div class="q essay">Classical conditioning links two stimuli, for example a bell and food&hellip;</div><small class="muted">Graded by the teacher, with feedback.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="how">
+  <div class="inner">
+    <h2 class="title reveal">How {{ site.site_name }} works</h2>
+    <p class="sub reveal">From sign-up to results in four steps.</p>
+    <div class="steps">
+      <div class="step reveal"><h3>Create an account</h3><p>Students register in a minute. Administrators can require approval before an account becomes active.</p></div>
+      <div class="step reveal"><h3>Build the exam</h3><p>Teachers add questions or pick them from the question bank, then set the time, marks and rules.</p></div>
+      <div class="step reveal"><h3>Take the exam</h3><p>Students read the instructions, enter the exam password if there is one, and answer within the time limit.</p></div>
+      <div class="step reveal"><h3>See the results</h3><p>Scores, feedback and statistics appear as soon as grading is complete and results are released.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="benefits">
+  <div class="inner">
+    <h2 class="title reveal">Made for everyone involved</h2>
+    <p class="sub reveal">Each role gets its own workspace.</p>
+    <div class="grid c3">
+      <div class="card reveal">
+        <h3>{{ icon('user') }} Students</h3>
+        <ul class="checks">
+          <li>{{ icon('check') }}<span>A clear dashboard of upcoming, ongoing and finished exams</span></li>
+          <li>{{ icon('check') }}<span>Mark questions for review and jump between them</span></li>
+          <li>{{ icon('check') }}<span>Track progress with charts of your own results</span></li>
+          <li>{{ icon('check') }}<span>Works on a phone as well as a computer</span></li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>{{ icon('book') }} Teachers</h3>
+        <ul class="checks">
+          <li>{{ icon('check') }}<span>Create, copy and schedule exams quickly</span></li>
+          <li>{{ icon('check') }}<span>Reusable question bank with categories</span></li>
+          <li>{{ icon('check') }}<span>Grade essays and give feedback in one place</span></li>
+          <li>{{ icon('check') }}<span>Export results and see which questions were hardest</span></li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>{{ icon('settings') }} Administrators</h3>
+        <ul class="checks">
+          <li>{{ icon('check') }}<span>Approve, deactivate and manage all accounts</span></li>
+          <li>{{ icon('check') }}<span>Watch ongoing exams live</span></li>
+          <li>{{ icon('check') }}<span>Courses, reports and platform settings</span></li>
+          <li>{{ icon('check') }}<span>An activity log for accountability</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section stats-band" aria-label="Platform statistics">
+  <div class="inner">
+    <div class="grid c4 center">
+      <div class="reveal"><div class="num">{{ stats.students }}</div><div class="lbl">Active students</div></div>
+      <div class="reveal"><div class="num">{{ stats.teachers }}</div><div class="lbl">Teachers</div></div>
+      <div class="reveal"><div class="num">{{ stats.exams }}</div><div class="lbl">Published exams</div></div>
+      <div class="reveal"><div class="num">{{ stats.submissions }}</div><div class="lbl">Exams submitted</div></div>
+    </div>
+  </div>
+</section>
+
+{% if announcements %}
+<section class="section">
+  <div class="inner" style="max-width: 760px;">
+    <h2 class="title reveal">Latest announcements</h2>
+    <p class="sub reveal">News from your institution.</p>
+    {% for a in announcements %}
+    <div class="card reveal"><div class="row between"><h3 class="mb-0">{{ a.title }}</h3><span class="muted small">{{ a.created_at|date }}</span></div><p class="pre mt-1 mb-0">{{ a.body }}</p></div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="cta-band">
+  <div class="inner reveal">
+    <h2>Ready for your next exam?</h2>
+    <p>Join your classmates and teachers on {{ site.site_name }}. It takes a minute to sign up.</p>
+    <div class="row" style="justify-content:center">
+      {% if site.allow_registration == '1' %}<a class="btn lg light" href="{{ url_for('auth.register') }}">Create your account {{ icon('arrow-right') }}</a>{% endif %}
+      <a class="btn lg outline-light" href="{{ url_for('auth.login') }}">Log in</a>
+    </div>
+  </div>
+</section>
+
+<section class="section {{ 'alt' if announcements else '' }}" id="faq">
+  <div class="inner" style="max-width: 760px;">
+    <h2 class="title reveal">Frequently asked questions</h2>
+    <p class="sub reveal">Quick answers for students and teachers.</p>
+    <div class="faq reveal">
+      <details><summary>What happens if my internet disconnects during an exam?</summary><p>Your answers are saved regularly while you work, and a copy is kept in your browser. Log in again before time runs out and press Resume exam. The timer keeps running while you are away.</p></details>
+      <details><summary>Can I retake an exam?</summary><p>That depends on the number of attempts your teacher allows. Your dashboard shows how many attempts you have used.</p></details>
+      <details><summary>How are essay questions graded?</summary><p>Multiple choice, true/false and fill-in-the-blank questions are marked automatically. A teacher reads each essay and awards marks, often with feedback. You are notified when grading is finished.</p></details>
+      <details><summary>I forgot my password. What should I do?</summary><p>Use the "Forgot password" link on the login page. An administrator is notified and gives you a temporary password, which you change when you log in.</p></details>
+      <details><summary>Which devices can I use?</summary><p>Any modern browser on a phone, tablet or computer. Use a stable connection and keep the exam tab open until you submit.</p></details>
+      <details><summary>Why is leaving the exam tab recorded?</summary><p>To keep exams fair, the number of times a student switches away from the exam page is shown to the teacher. It is a signal for review, not an automatic penalty.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section {{ '' if announcements else 'alt' }}" id="contact">
+  <div class="inner" style="max-width: 760px;">
+    <h2 class="title reveal">Contact and support</h2>
+    <p class="sub reveal">{{ site.support_text }}</p>
+    <div class="grid c2">
+      {% if site.support_email %}<div class="card reveal stat"><div class="ico">{{ icon('mail') }}</div><div><b style="font-size:1.05rem"><a href="mailto:{{ site.support_email }}">{{ site.support_email }}</a></b><span class="lbl">Email support</span></div></div>{% endif %}
+      {% if site.support_phone %}<div class="card reveal stat"><div class="ico">{{ icon('phone') }}</div><div><b style="font-size:1.05rem">{{ site.support_phone }}</b><span class="lbl">Phone</span></div></div>{% endif %}
+      <div class="card reveal stat"><div class="ico">{{ icon('key') }}</div><div><b style="font-size:1.05rem"><a href="{{ url_for('auth.forgot') }}">Reset my password</a></b><span class="lbl">Ask an administrator for a temporary password</span></div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
