@@ -1,0 +1,14 @@
+{% extends "layout_auth.html" %}
+{% from "macros.html" import icon, pw_field %}
+{% block title %}Choose a new password - {{ site.site_name }}{% endblock %}
+{% block auth %}
+<div class="card">
+  <h1>Choose a new password</h1>
+  <form method="post" action="{{ url_for('auth.reset', token=token) }}">
+    {{ csrf }}
+    {{ pw_field('new', 'new', 'New password', 'new-password', 'At least 8 characters with a letter and a number.', strength=True) }}
+    {{ pw_field('new2', 'new2', 'Repeat new password', 'new-password') }}
+    <button class="btn primary block" type="submit">Save password</button>
+  </form>
+</div>
+{% endblock %}

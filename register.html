@@ -1,0 +1,37 @@
+{% extends "layout_auth.html" %}
+{% from "macros.html" import icon, pw_field %}
+{% block title %}Create an account - {{ site.site_name }}{% endblock %}
+{% block auth %}
+<div class="card">
+  <h1>Create a student account</h1>
+  <p class="muted">Teachers and administrators are added by an administrator.
+    {% if site.require_approval == '1' %}New accounts must be approved before you can log in.{% endif %}</p>
+  <form method="post" action="{{ url_for('auth.register') }}" autocomplete="on">
+    {{ csrf }}
+    <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="field">
+      <label for="full_name">Full name</label>
+      <input id="full_name" name="full_name" required maxlength="80" autocomplete="name" value="{{ request.form.get('full_name', '') }}">
+    </div>
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" name="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_.\-]{3,30}" autocomplete="username" autocapitalize="off" spellcheck="false" value="{{ request.form.get('username', '') }}">
+      <div class="hint">3-30 characters: letters, numbers, dot, dash or underscore.</div>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="email">Email <span class="muted">(optional)</span></label>
+        <input type="email" id="email" name="email" maxlength="120" autocomplete="email" value="{{ request.form.get('email', '') }}">
+      </div>
+      <div class="field">
+        <label for="student_number">Student ID <span class="muted">(optional)</span></label>
+        <input id="student_number" name="student_number" maxlength="30" value="{{ request.form.get('student_number', '') }}">
+      </div>
+    </div>
+    {{ pw_field('password', 'password', 'Password', 'new-password', 'At least 8 characters with a letter and a number.', strength=True) }}
+    {{ pw_field('password2', 'password2', 'Confirm password', 'new-password') }}
+    <button class="btn primary block lg" type="submit">Create account</button>
+  </form>
+  <p class="muted small center mt-2 mb-0">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+</div>
+{% endblock %}

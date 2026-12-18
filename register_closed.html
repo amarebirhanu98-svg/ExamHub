@@ -1,0 +1,11 @@
+{% extends "layout_auth.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Registration closed - {{ site.site_name }}{% endblock %}
+{% block auth %}
+<div class="card center">
+  <div class="empty" style="padding-bottom:0"><div class="ico">{{ icon('lock') }}</div>
+    <h1>Registration is closed</h1>
+    <p>New accounts are created by an administrator at the moment. {{ site.support_text }}</p></div>
+  <a class="btn primary" href="{{ url_for('auth.login') }}">Log in</a>
+</div>
+{% endblock %}

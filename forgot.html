@@ -1,0 +1,18 @@
+{% extends "layout_auth.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Forgot password - {{ site.site_name }}{% endblock %}
+{% block auth %}
+<div class="card">
+  <h1>Forgot your password?</h1>
+  <p class="muted">Enter your username. An administrator is notified and will give you a temporary password. You will choose a new one when you log in.</p>
+  <form method="post" action="{{ url_for('auth.forgot') }}">
+    {{ csrf }}
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" name="username" required autofocus autocomplete="username" autocapitalize="off" spellcheck="false">
+    </div>
+    <button class="btn primary block lg" type="submit">Ask for a reset</button>
+  </form>
+  <p class="muted small center mt-2 mb-0"><a href="{{ url_for('auth.login') }}">{{ icon('arrow-left') }} Back to log in</a></p>
+</div>
+{% endblock %}
